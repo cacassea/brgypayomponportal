@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payompon Portal</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+    
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h1>Create Account</h1>
+        <p>Create your account for easy access to the Payompon Portal.</p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">Gmail Address</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="example@gmail.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="register-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>

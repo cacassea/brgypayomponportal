@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b3a">
+    <title>Barangay Payompon Portal</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="payompon-logo.png"
+                 alt="Barangay Payompon official seal"
+                 class="brand-logo">
+            <div class="brand-text">
+                <h2>Barangay Payompon</h2>
+                <small>Mamburao, Occidental Mindoro</small>
+            </div>
+            <button type="button" class="sidebar-close" id="sidebarClose"
+                    aria-label="Close navigation">×</button>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <a href="#home" class="nav-link active" data-page="home">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="#about" class="nav-link" data-page="about">
+                <span>▣</span> About Barangay
+            </a>
+            <a href="#charter" class="nav-link" data-page="charter">
+                <span>▤</span> Citizen's Charter
+            </a>
+            <a href="#news" class="nav-link" data-page="news">
+                <span>▣</span> News & Announcements
+            </a>
+            <a href="#contacts" class="nav-link" data-page="contacts">
+                <span>☎</span> Emergency Contacts
+            </a>
+            <a href="#programs" class="nav-link" data-page="programs">
+                <span>✦</span> Programs & Activities
+            </a>
+            <a href="#mission" class="nav-link" data-page="mission">
+                <span>◎</span> Mission & Vision
+            </a>
+            <a href="#ordinances" class="nav-link" data-page="ordinances">
+                <span>▧</span> Ordinances & Resolutions
+            </a>
+            <a href="#officials" class="nav-link" data-page="officials">
+                <span>♙</span> Elected Officials
+            </a>
+        </nav>
+
+        <div class="nav-label">RESIDENT SERVICES</div>
+
+        <nav class="navigation">
+            <a href="#services" class="nav-link" data-page="services">
+                <span>▤</span> Requests & Services
+            </a>
+            <a href="#requests" class="nav-link" data-page="requests">
+                <span>◷</span> My Requests
+            </a>
+            <a href="#profile" class="nav-link" data-page="profile">
+                <span>♙</span> My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-brand">
+                <img src="payompon-logo.png"
+                <div>
+                    <strong>Payompon Portal</strong>
+                    <small>Official Community Portal</small>
+                </div>
+            </div>
+            <button type="button" id="logoutBtn" class="logout-btn">
+                ↪ &nbsp; Log Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <button type="button" id="menuToggle" class="menu-toggle"
+                    aria-label="Open navigation">☰</button>
+
+            <div class="topbar-heading">
+                <h2 id="pageTitle">Dashboard</h2>
+                <p>Barangay Payompon, Mamburao, Occidental Mindoro</p>
+            </div>
+
+            <button type="button" class="user-info" data-page="profile">
+                <div class="avatar" id="userAvatar">R</div>
+                <div class="user-details">
+                    <strong id="headerName">Resident</strong>
+                    <small>Resident Account</small>
+                </div>
+            </button>
+        </header>
+
+        <div class="content-area">
+
+            <!-- 1. DASHBOARD HOME -->
+            <section class="page-section" id="homePage">
+
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <span class="welcome-tag">WELCOME TO OUR COMMUNITY</span>
+                        <h1>Welcome, <span id="welcomeName">Resident</span>!</h1>
+                        <p>
+                            Access barangay information, stay updated with
+                            community announcements, discover local programs,
+                            and request barangay documents conveniently online.
+                        </p>
+                        <button type="button" class="primary-btn"
+                                data-go="services">
+                            Explore Barangay Services →
+                        </button>
+                    </div>
+
+                    <div class="welcome-logo-wrap">
+                        <img src="payompon-logo.png"
+                             alt="Official seal of Barangay Payompon"
+                             class="welcome-logo">
+                    </div>
+                </div>
+
+                <div class="section-header">
+                    <div>
+                        <h2>Explore Our Barangay</h2>
+                        <p>Everything you need to know about our community.</p>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <button class="info-card" data-go="about">
+                        <span class="info-icon">🏘️</span>
+                        <strong>About Barangay</strong>
+                        <small>Learn about our community</small>
+                    </button>
+
+                    <button class="info-card" data-go="charter">
+                        <span class="info-icon">📋</span>
+                        <strong>Citizen's Charter</strong>
+                        <small>Service requirements and procedures</small>
+                    </button>
+
+                    <button class="info-card" data-go="news">
+                        <span class="info-icon">📢</span>
+                        <strong>News & Announcements</strong>
+                        <small>Read the latest community updates</small>
+                    </button>
+
+                    <button class="info-card" data-go="contacts">
+                        <span class="info-icon">☎️</span>
+                        <strong>Emergency Contacts</strong>
+                        <small>Important contact information</small>
+                    </button>
+
+                    <button class="info-card" data-go="programs">
+                        <span class="info-icon">🤝</span>
+                        <strong>Programs & Activities</strong>
+                        <small>Community projects and activities</small>
+                    </button>
+
+                    <button class="info-card" data-go="mission">
+                        <span class="info-icon">🌟</span>
+                        <strong>Mission & Vision</strong>
+                        <small>Our goals and guiding principles</small>
+                    </button>
+
+                    <button class="info-card" data-go="ordinances">
+                        <span class="info-icon">⚖️</span>
+                        <strong>Ordinances & Resolutions</strong>
+                        <small>Local legislative information</small>
+                    </button>
+
+                    <button class="info-card" data-go="officials">
+                        <span class="info-icon">👥</span>
+                        <strong>Elected Officials</strong>
+                        <small>Meet our barangay leadership</small>
+                    </button>
+
+                    <button class="info-card" data-go="services">
+                        <span class="info-icon">📄</span>
+                        <strong>Requests & Services</strong>
+                        <small>Submit and track document requests</small>
+                    </button>
+                </div>
+
+                <div class="section-header">
+                    <div>
+                        <h2>My Request Overview</h2>
+                        <p>Monitor the progress of your requests.</p>
+                    </div>
+                    <button class="text-btn" data-go="requests">
+                        View All Requests →
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon green">▤</div>
+                        <div><p>Total Requests</p><h3 id="totalRequests">0</h3></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon orange">◷</div>
+                        <div><p>Pending</p><h3 id="pendingRequests">0</h3></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon blue">✓</div>
+                        <div><p>Approved</p><h3 id="approvedRequests">0</h3></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon purple">▣</div>
+                        <div><p>Completed</p><h3 id="completedRequests">0</h3></div>
+                    </article>
+                </div>
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recent Requests</h2>
+                        <p>Your five most recent document requests.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Document</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentRequests">
+                            <tr><td colspan="4" class="empty-state">
+                                No requests submitted yet.
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 2. ABOUT BARANGAY -->
+            <section class="page-section hidden" id="aboutPage">
+                <div class="page-intro">
+                    <span class="page-icon">🏘️</span>
+                    <div>
+                        <h1>About Barangay Payompon</h1>
+                        <p>Learn about our barangay and community.</p>
+                    </div>
+                </div>
+
+                <div class="content-card about-card">
+                    <img src="payompon-logo.png"
+                         alt="Barangay Payompon official seal"
+                         class="about-logo">
+                    <h2>Barangay Payompon</h2>
+                    <p class="location-text">Mamburao, Occidental Mindoro, Philippines</p>
+                    <div class="content-divider"></div>
+                    <p>
+                        Barangay Payompon is a local community in the
+                        Municipality of Mamburao, Province of Occidental
+                        Mindoro, Philippines.
+                    </p>
+                    <p>
+                        This portal provides residents with convenient access
+                        to barangay information, community announcements,
+                        public services, and online document requests.
+                    </p>
+                    <div class="notice">
+                        Official barangay history, geographic information,
+                        population statistics, and other community records
+                        should be added after verification by the barangay office.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CITIZEN'S CHARTER -->
+            <section class="page-section hidden" id="charterPage">
+                <div class="page-intro">
+                    <span class="page-icon">📋</span>
+                    <div>
+                        <h1>Citizen's Charter</h1>
+                        <p>Service procedures, requirements, and guidelines.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>How to Request a Barangay Document</h2>
+                    <ol class="procedure-list">
+                        <li>Select the document you want to request.</li>
+                        <li>Review the requirements for your chosen service.</li>
+                        <li>Prepare valid identification and supporting documents as applicable.</li>
+                        <li>Submit your request through the portal or follow the official office procedure.</li>
+                        <li>Wait for the authorized personnel to review your request.</li>
+                        <li>Follow the office's instructions for payment, claiming, or release if applicable.</li>
+                    </ol>
+                </div>
+
+                <div class="content-card">
+                    <h2>Service Standards</h2>
+                    <p>
+                        Exact processing times, applicable fees, responsible
+                        personnel, and documentary requirements must follow
+                        the current official Citizen's Charter of Barangay Payompon.
+                    </p>
+                    <div class="notice">
+                        Please verify the requirements with the barangay office.
+                        Online submission does not guarantee approval or immediate issuance.
+                    </div>
+                    <button class="primary-btn" data-go="services">
+                        Browse Available Services →
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. NEWS & ANNOUNCEMENTS -->
+            <section class="page-section hidden" id="newsPage">
+                <div class="page-intro">
+                    <span class="page-icon">📢</span>
+                    <div>
+                        <h1>News & Announcements</h1>
+                        <p>Community notices and important updates.</p>
+                    </div>
+                </div>
+
+                <div class="announcement-list" id="announcementList">
+                    <article class="announcement-card">
+                        <span class="announcement-tag">PORTAL INFORMATION</span>
+                        <h3>Welcome to the Payompon Portal</h3>
+                        <p>
+                            Residents can explore barangay information and
+                            access the portal's document request features.
+                        </p>
+                        <small>General portal notice</small>
+                    </article>
+                </div>
+
+                <p class="section-description">
+                    Official announcements and publication dates should be
+                    added and maintained by authorized barangay personnel.
+                </p>
+            </section>
+
+            <!-- 5. EMERGENCY CONTACTS -->
+            <section class="page-section hidden" id="contactsPage">
+                <div class="page-intro">
+                    <span class="page-icon">☎️</span>
+                    <div>
+                        <h1>Emergency & Important Contacts</h1>
+                        <p>Contact information for emergencies and public services.</p>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <article class="content-card contact-card">
+                        <span class="contact-icon">🚨</span>
+                        <h3>National Emergency Hotline</h3>
+                        <p>For urgent emergencies in the Philippines.</p>
+                        <strong>Number to be verified</strong>
+                        <small>Verify local availability when possible.</small>
+                    </article>
+
+                    <article class="content-card contact-card">
+                        <span class="contact-icon">🏛️</span>
+                        <h3>Barangay Payompon Office</h3>
+                        <p>Barangay documents and community concerns.</p>
+                        <strong>Number to be verified</strong>
+                        <small>Add the official barangay contact number.</small>
+                    </article>
+
+                    <article class="content-card contact-card">
+                        <span class="contact-icon">🏢</span>
+                        <h3>Municipality of Mamburao</h3>
+                        <p>Municipal government inquiries and assistance.</p>
+                        <strong>Number to be verified</strong>
+                        <small>Add the official municipal contact number.</small>
+                    </article>
+
+                    <article class="content-card contact-card">
+                        <span class="contact-icon">🚑</span>
+                        <h3>Local Health & Rescue</h3>
+                        <p>Medical assistance and rescue coordination.</p>
+                        <strong>Number to be verified</strong>
+                        <small>Add verified local emergency contacts.</small>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 6. PROGRAMS & ACTIVITIES -->
+            <section class="page-section hidden" id="programsPage">
+                <div class="page-intro">
+                    <span class="page-icon">🤝</span>
+                    <div>
+                        <h1>Programs & Activities</h1>
+                        <p>Community programs, projects, and events.</p>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <article class="content-card program-card">
+                        <span class="page-icon">🌱</span>
+                        <h3>Clean and Green Community</h3>
+                        <p>Environmental awareness and community cleanliness.</p>
+                        <small>Schedule: To be announced officially.</small>
+                    </article>
+
+                    <article class="content-card program-card">
+                        <span class="page-icon">❤️</span>
+                        <h3>Health and Wellness</h3>
+                        <p>Health awareness and community wellness initiatives.</p>
+                        <small>Schedule: To be announced officially.</small>
+                    </article>
+
+                    <article class="content-card program-card">
+                        <span class="page-icon">⚽</span>
+                        <h3>Youth and Sports</h3>
+                        <p>Youth participation, recreation, and sports activities.</p>
+                        <small>Schedule: To be announced officially.</small>
+                    </article>
+
+                    <article class="content-card program-card">
+                        <span class="page-icon">🤝</span>
+                        <h3>Community Assistance</h3>
+                        <p>Programs intended to address community needs.</p>
+                        <small>Details: To be confirmed by the barangay.</small>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 7. MISSION & VISION -->
+            <section class="page-section hidden" id="missionPage">
+                <div class="page-intro">
+                    <span class="page-icon">🌟</span>
+                    <div>
+                        <h1>Mission & Vision</h1>
+                        <p>Our guiding principles and community goals.</p>
+                    </div>
+                </div>
+
+                <div class="mission-grid">
+                    <article class="content-card mission-card">
+                        <div class="mission-symbol">🎯</div>
+                        <h2>Our Mission</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                    </article>
+
+                    <article class="content-card mission-card">
+                        <div class="mission-symbol">🌟</div>
+                        <h2>Our Vision</h2>
+                        <p>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                        </p>
+                    </article>
+                </div>
+
+            </section>
+
+            <!-- 8. ORDINANCES & RESOLUTIONS -->
+            <section class="page-section hidden" id="ordinancesPage">
+                <div class="page-intro">
+                    <span class="page-icon">⚖️</span>
+                    <div>
+                        <h1>Barangay Ordinances & Resolutions</h1>
+                        <p>Official local legislative records.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <h2>Published Documents</h2>
+                    <p>
+                        Verified ordinances and resolutions can be listed
+                        here with their document number, title, approval date,
+                        and official file when available.
+                    </p>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Document No.</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Document</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No official documents have been added yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. ELECTED BARANGAY OFFICIALS -->
+            <section class="page-section hidden" id="officialsPage">
+                <div class="page-intro">
+                    <span class="page-icon">👥</span>
+                    <div>
+                        <h1>Elected Barangay Officials</h1>
+                        <p>Meet the leadership of Barangay Payompon.</p>
+                    </div>
+                </div>
+
+                <div class="content-card officials-placeholder">
+                    <img src="payompon-logo.png"
+                         alt="Barangay Payompon seal"
+                         class="officials-logo">
+                    <h2>Barangay Leadership</h2>
+                    <p>
+                        Official names, positions, photographs, and public
+                        contact details will be displayed here after verification.
+                    </p>
+                    <p>
+                        The directory may include the Punong Barangay and
+                        Sangguniang Barangay members.
+                    </p>
+                    <div class="notice">
+                        Please enter verified official information before
+                        publishing this section.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. REQUESTS & SERVICES -->
+            <section class="page-section hidden" id="servicesPage">
+                <div class="page-intro">
+                    <span class="page-icon">📄</span>
+                    <div>
+                        <h1>Requests & Services</h1>
+                        <p>Apply for available barangay documents.</p>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    Review the applicable requirements with the barangay office.
+                    Submission through this demonstration does not issue an
+                    official certificate or guarantee approval.
+                </div>
+
+                <div class="services-grid" id="allServices"></div>
+
+                <div class="content-card" id="requestFormCard">
+                    <h2>Submit a Document Request</h2>
+                    <form id="serviceRequestForm">
+                        <div class="form-group">
+                            <label for="documentType">Document Requested</label>
+                            <select id="documentType" required>
+                                <option value="">Select a document</option>
+                                <option>Barangay Clearance</option>
+                                <option>Certificate of Residency</option>
+                                <option>Certificate of Indigency</option>
+                            
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestPurpose">Purpose of Request</label>
+                            <select id="requestPurpose" required>
+                                <option value="">Select a purpose</option>
+                                <option>Employment</option>
+                                <option>Financial Assistance</option>
+                                <option>Government Requirement</option>
+                                <option>Personal Use</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestNotes">Additional Information</label>
+                            <textarea id="requestNotes" rows="4"
+                                      placeholder="Enter additional information (optional)"></textarea>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Submit Request
+                        </button>
+                        <p id="requestMessage" class="form-message"
+                           aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- MY REQUESTS -->
+            <section class="page-section hidden" id="requestsPage">
+                <div class="page-intro">
+                    <span class="page-icon">◷</span>
+                    <div>
+                        <h1>My Requests</h1>
+                        <p>View your document request history and status.</p>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <input type="search" id="requestSearch"
+                           placeholder="Search by ID or document...">
+                    <select id="statusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Document</th>
+                                <th>Purpose</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allRequests">
+                            <tr><td colspan="5" class="empty-state">
+                                No requests submitted yet.
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page-section hidden" id="profilePage">
+                <div class="page-intro">
+                    <span class="page-icon">♙</span>
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>View your registered account information.</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <img src="payompon-logo.png"
+                         alt="Barangay Payompon seal"
+                         class="profile-logo">
+                    <div class="avatar profile-avatar" id="profileAvatar">R</div>
+                    <h2 id="profileName">Resident</h2>
+                    <p class="profile-role">Resident Account</p>
+
+                    <div class="profile-details">
+                        <div>
+                            <span>Full Name</span>
+                            <strong id="profileFullName">—</strong>
+                        </div>
+                        <div>
+                            <span>Email Address</span>
+                            <strong id="profileEmail">—</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <p>© <span id="currentYear"></span> Barangay Payompon</p>
+            <p>Mamburao, Occidental Mindoro, Philippines</p>
+        </footer>
+    </main>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="script.js"></script>
+<script src="dashboard.js"></script>
+<script src="auth-check.js"></script>
+</body>
+</html>
+

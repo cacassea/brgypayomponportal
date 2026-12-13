@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#176b3a">
+
+    <title>Administrator Dashboard | Payompon Portal</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Authentication check -->
+    <script src="auth-check.js" defer></script>
+
+    <!-- Administrator dashboard functions -->
+    <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">P</div>
+
+            <div>
+                <strong>Payompon Portal</strong>
+                <small>Administrator Panel</small>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+
+            <button class="nav-item active" data-view="overview">
+                ▦ Overview
+            </button>
+
+            <button class="nav-item" data-view="requests">
+                ▤ Resident Requests
+            </button>
+
+            <button class="nav-item" data-view="residents">
+                ♙ Resident Accounts
+            </button>
+
+            <button class="nav-item" data-view="portalContent">
+                ✎ Edit Main Menu Tabs
+            </button>
+
+            <button class="nav-item" data-view="announcements">
+                ▣ News & Announcements
+            </button>
+
+        </nav>
+
+        <!-- ADMINISTRATOR ACCOUNT -->
+        <div class="sidebar-bottom">
+
+            <span class="small-label">SIGNED IN AS</span>
+
+            <strong id="sideAdminName">Administrator</strong>
+
+            <span id="sideAdminEmail" class="muted">
+                Loading account...
+            </span>
+
+            <button class="logout-btn" id="logoutBtn">
+                ↪ Log Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="menuToggle">
+                ☰
+            </button>
+
+            <div>
+                <span class="eyebrow">BARANGAY PAYOMPON</span>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+
+            <div class="admin-chip">
+                <span class="online-dot"></span>
+                <span id="topAdminName">Administrator</span>
+            </div>
+
+        </header>
+
+
+        <div class="content">
+
+
+            <!-- =================================
+                 OVERVIEW
+            ================================== -->
+
+            <section class="view active" id="overviewView">
+
+                <div class="welcome-panel">
+
+                    <div>
+                        <span class="eyebrow light">ADMINISTRATION</span>
+
+                        <h2>
+                            Welcome back,
+                            <span id="welcomeAdmin">Administrator</span>!
+                        </h2>
+
+                        <p>
+                            Manage resident requests, accounts, and
+                            community announcements in one place.
+                        </p>
+                    </div>
+
+                    <div class="welcome-icon">⌂</div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span class="stat-icon">▤</span>
+                        <p>Total Requests</p>
+                        <strong id="statTotal">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-icon amber">◷</span>
+                        <p>Pending Requests</p>
+                        <strong id="statPending">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-icon blue">✓</span>
+                        <p>Approved Requests</p>
+                        <strong id="statApproved">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-icon violet">♙</span>
+                        <p>Registered Residents</p>
+                        <strong id="statResidents">0</strong>
+                    </article>
+
+                </div>
+
+
+                <!-- LATEST REQUESTS -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h2>Latest Resident Requests</h2>
+                            <p>Most recently submitted requests</p>
+                        </div>
+
+                        <button class="text-button" data-open="requests">
+                            View all requests →
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Resident</th>
+                                    <th>Document</th>
+                                    <th>Date Submitted</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="overviewRequests">
+                                <tr>
+                                    <td colspan="5" class="empty">
+                                        No requests submitted yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUICK ACTIONS -->
+                <div class="quick-grid">
+
+                    <button class="quick-card" data-open="requests">
+                        <span>▤</span>
+                        <strong>Review Requests</strong>
+                        <small>Check and update resident applications</small>
+                    </button>
+
+                    <button class="quick-card" data-open="announcements">
+                        <span>▣</span>
+                        <strong>Post Announcement</strong>
+                        <small>Share important barangay updates</small>
+                    </button>
+
+                    <button class="quick-card" data-open="residents">
+                        <span>♙</span>
+                        <strong>View Residents</strong>
+                        <small>See registered portal accounts</small>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================
+                 RESIDENT REQUESTS
+            ================================== -->
+
+            <section class="view" id="requestsView">
+
+                <div class="section-intro">
+
+                    <div>
+                        <h2>Resident Requests</h2>
+                        <p>
+                            Review submitted document requests and
+                            update their status.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="requestSearch"
+                        placeholder="Search name, email, ID, or document..."
+                    >
+
+                    <select id="requestFilter">
+                        <option value="All">All statuses</option>
+                        <option>Pending</option>
+                        <option>Approved</option>
+                        <option>Completed</option>
+                        <option>Rejected</option>
+                    </select>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Resident</th>
+                                    <th>Document</th>
+                                    <th>Purpose / Notes</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Update Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="requestsTable">
+                                <tr>
+                                    <td colspan="7" class="empty">
+                                        No requests found.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    Only update a request after the barangay has
+                    reviewed the submitted details and supporting requirements.
+                </p>
+
+            </section>
+
+
+
+            <!-- =================================
+                 RESIDENT ACCOUNTS
+            ================================== -->
+
+            <section class="view" id="residentsView">
+
+                <div class="section-intro">
+
+                    <div>
+                        <h2>Resident Accounts</h2>
+                        <p>
+                            View accounts registered through the resident portal.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="toolbar">
+
+                    <input
+                        type="search"
+                        id="residentSearch"
+                        placeholder="Search resident name or email..."
+                    >
+
+                    <span class="result-count" id="residentCount">
+                        0 residents
+                    </span>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Resident</th>
+                                    <th>Email Address</th>
+                                    <th>Account Type</th>
+                                    <th>Registration Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="residentsTable">
+                                <tr>
+                                    <td colspan="4" class="empty">
+                                        No resident accounts found.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    Resident accounts are managed through the
+                    Barangay Payompon Portal database.
+                </p>
+
+            </section>
+
+
+
+            <!-- =================================
+                 EDIT RESIDENT PORTAL CONTENT
+            ================================== -->
+
+            <section class="view" id="portalContentView">
+
+                <div class="section-intro">
+
+                    <div>
+                        <h2>Edit Main Menu Tabs</h2>
+                        <p>
+                            Update the information residents see in their portal.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <form class="panel portal-editor" id="portalContentForm">
+
+                    <label for="portalPageSelect">
+                        Choose a main menu tab
+                    </label>
+
+                    <select id="portalPageSelect" required>
+                        <option value="about">About Barangay</option>
+                        <option value="charter">Citizen's Charter</option>
+                        <option value="contacts">Emergency Contacts</option>
+                        <option value="programs">Programs & Activities</option>
+                        <option value="mission">Mission & Vision</option>
+                        <option value="ordinances">Ordinances & Resolutions</option>
+                        <option value="officials">Elected Officials</option>
+                    </select>
+
+
+                    <label for="portalPageTitle">Page title</label>
+
+                    <input
+                        id="portalPageTitle"
+                        maxlength="100"
+                        required
+                        placeholder="Enter page title"
+                    >
+
+
+                    <label for="portalPageDescription">
+                        Short description
+                    </label>
+
+                    <input
+                        id="portalPageDescription"
+                        maxlength="200"
+                        placeholder="Enter a short description"
+                    >
+
+
+                    <label for="portalPageBody">Page information</label>
+
+                    <textarea
+                        id="portalPageBody"
+                        rows="12"
+                        maxlength="10000"
+                        required
+                        placeholder="Type the information residents should see. Use a new line for each item or contact."
+                    ></textarea>
+
+
+                    <p class="form-hint">
+                        For Emergency Contacts, put each contact on a
+                        separate line, for example: Barangay Office — (number).
+                        Only publish verified official details.
+                    </p>
+
+
+                    <div class="editor-actions">
+
+                        <button class="primary-button" type="submit">
+                            Save Changes
+                        </button>
+
+                        <button
+                            class="text-button"
+                            type="button"
+                            id="resetPortalPage"
+                        >
+                            Restore Original Page
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="portalContentMessage"
+                        class="form-hint"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- =================================
+                 NEWS & ANNOUNCEMENTS
+            ================================== -->
+
+            <section class="view" id="announcementsView">
+
+                <div class="section-intro">
+
+                    <div>
+                        <h2>News & Announcements</h2>
+                        <p>
+                            Create updates that will appear in the resident dashboard.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="announcement-layout">
+
+
+                    <!-- CREATE ANNOUNCEMENT -->
+                    <form
+                        class="panel announcement-form"
+                        id="announcementForm"
+                    >
+
+                        <h3>Create an Announcement</h3>
+
+
+                        <label for="announcementTitle">
+                            Announcement Title
+                        </label>
+
+                        <input
+                            id="announcementTitle"
+                            maxlength="100"
+                            required
+                            placeholder="Enter announcement title"
+                        >
+
+
+                        <label for="announcementCategory">
+                            Category
+                        </label>
+
+                        <select id="announcementCategory">
+                            <option>General Announcement</option>
+                            <option>Community Update</option>
+                            <option>Public Advisory</option>
+                            <option>Programs & Activities</option>
+                            <option>Emergency Notice</option>
+                        </select>
+
+
+                        <label for="announcementMessage">
+                            Announcement Details
+                        </label>
+
+                        <textarea
+                            id="announcementMessage"
+                            rows="6"
+                            maxlength="2000"
+                            required
+                            placeholder="Write the announcement details..."
+                        ></textarea>
+
+
+                        <button class="primary-button" type="submit">
+                            ＋ Publish Announcement
+                        </button>
+
+
+                        <p class="form-hint">
+                            Verify dates, contact details, and official
+                            information before publishing.
+                        </p>
+
+                    </form>
+
+
+
+                    <!-- PUBLISHED ANNOUNCEMENTS -->
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Published Announcements</h3>
+                                <p>
+                                    Announcements created by the administrator
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="announcementItems"
+                            class="announcement-items"
+                        >
+                            <p class="empty">
+                                No announcements published yet.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © <span id="currentYear"></span>
+            Barangay Payompon E-Services Portal
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<script src="auth-check.js" defer></script>
+<script src="admin.js" defer></script>
+</body>
+</html>
